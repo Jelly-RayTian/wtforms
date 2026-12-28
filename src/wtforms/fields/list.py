@@ -106,9 +106,10 @@ class FieldList(Field):
         example, if field 'foo' contains keys 'foo-0-bar', 'foo-1-baz', then
         the numbers 0 and 1 will be yielded, but not necessarily in order.
         """
-        offset = len(prefix) + 1
+        entry_prefix = f"{prefix}{self._separator}"
+        offset = len(entry_prefix)
         for k in formdata:
-            if k.startswith(prefix):
+            if k.startswith(entry_prefix):
                 k = k[offset:].split(self._field_separator, 1)[0]
                 if k.isdigit():
                     yield int(k)
