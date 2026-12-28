@@ -114,6 +114,22 @@ def test_custom_separator():
     assert f.a[1].data == "1_a"
 
 
+def test_multi_character_separator():
+    F = make_form(a=FieldList(t, separator="__"))
+
+    pdata = DummyPostData({"a__0": "0_a", "a__1": "1_a"})
+    f = F(pdata)
+    assert f.a[0].data == "0_a"
+    assert f.a[1].data == "1_a"
+
+
+def test_unrelated_key_does_not_create_entry():
+    F = make_form(a=FieldList(t))
+
+    f = F(DummyPostData({"aa0": "bogus"}))
+    assert f.a.entries == []
+
+
 def test_enclosed_subform_list_separator():
     class Inside(Form):
         foo = StringField(default="default")
