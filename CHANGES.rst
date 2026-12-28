@@ -5,6 +5,9 @@ Version 3.3.3
 
 Unreleased
 
+- Fix :class:`~fields.FieldList` silently dropping submitted entries
+  when ``separator`` is longer than one character, and creating a blank
+  entry for unrelated form keys that merely start with the field name.
 - Fix :class:`~fields.SelectField` shorthand ``{value: label}`` choices
   with lazy labels, such as Flask-Babel's ``lazy_gettext``. Each character
   of the label was rendered as an option of an optgroup.
